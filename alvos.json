@@ -1,0 +1,1 @@
+{"alvos":[{"endereco":"8.8.8.8","nome":"DNS Google (8.8.8.8)","tipo":"ping"},{"endereco":"google.com","nome":"Google (host)","tipo":"ping"},{"endereco":"google.com","nome":"Google HTTPS (porta)","porta":443,"tipo":"tcp"},{"nome":"Site Google","tipo":"http","url":"https://www.google.com"},{"endereco":"1.1.1.1","nome":"DNS Cloudflare (1.1.1.1)","tipo":"ping"}],"timeout_segundos":3}
