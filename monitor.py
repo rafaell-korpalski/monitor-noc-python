@@ -62,14 +62,19 @@ def verificar_ping(nome, endereco, timeout):
 
     try:
         inicio = time.perf_counter()
+        # errors="replace": no Windows em português, a saída do ping vem em
+        # outra codificação (acentos como "média"); sem isso, a leitura
+        # quebra com UnicodeDecodeError e o stdout volta None.
         proc = subprocess.run(
-            comando, capture_output=True, text=True, timeout=timeout + 2
+            comando, capture_output=True, text=True, errors="replace",
+            timeout=timeout + 2,
         )
         decorrido_ms = round((time.perf_counter() - inicio) * 1000, 1)
 
         if proc.returncode == 0:
-            # Tenta extrair o tempo real do ping da saída (ex.: "time=12.3 ms")
-            match = re.search(r"time[=<]([\d.,]+)\s*ms", proc.stdout)
+            # Tenta extrair o tempo real do ping da saída
+            # (ex.: "time=12.3 ms" em inglês, "tempo=12ms" no Windows PT-BR)
+            match = re.search(r"(?:time|tempo)[=<]([\d.,]+)\s*ms", proc.stdout or "")
             if match:
                 decorrido_ms = float(match.group(1).replace(",", "."))
             return _resultado(nome, "ping", endereco, "UP", decorrido_ms, "Resposta ICMP recebida")
